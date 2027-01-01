@@ -1,0 +1,189 @@
+// Apps Ferrite can block, by category: [id, name]. From GET /api/services.
+export const SERVICES = {
+  "video": [
+    [
+      "youtube",
+      "YouTube"
+    ],
+    [
+      "netflix",
+      "Netflix"
+    ],
+    [
+      "twitch",
+      "Twitch"
+    ],
+    [
+      "disneyplus",
+      "Disney+"
+    ],
+    [
+      "primevideo",
+      "Prime Video"
+    ],
+    [
+      "hbomax",
+      "HBO Max"
+    ]
+  ],
+  "music": [
+    [
+      "spotify",
+      "Spotify"
+    ],
+    [
+      "soundcloud",
+      "SoundCloud"
+    ],
+    [
+      "deezer",
+      "Deezer"
+    ]
+  ],
+  "social": [
+    [
+      "tiktok",
+      "TikTok"
+    ],
+    [
+      "instagram",
+      "Instagram"
+    ],
+    [
+      "facebook",
+      "Facebook"
+    ],
+    [
+      "x",
+      "X (Twitter)"
+    ],
+    [
+      "snapchat",
+      "Snapchat"
+    ],
+    [
+      "reddit",
+      "Reddit"
+    ],
+    [
+      "pinterest",
+      "Pinterest"
+    ],
+    [
+      "linkedin",
+      "LinkedIn"
+    ],
+    [
+      "threads",
+      "Threads"
+    ],
+    [
+      "bluesky",
+      "Bluesky"
+    ],
+    [
+      "vk",
+      "VK"
+    ]
+  ],
+  "messaging": [
+    [
+      "whatsapp",
+      "WhatsApp"
+    ],
+    [
+      "telegram",
+      "Telegram"
+    ],
+    [
+      "discord",
+      "Discord"
+    ],
+    [
+      "signal",
+      "Signal"
+    ],
+    [
+      "viber",
+      "Viber"
+    ]
+  ],
+  "gaming": [
+    [
+      "roblox",
+      "Roblox"
+    ],
+    [
+      "fortnite",
+      "Fortnite / Epic Games"
+    ],
+    [
+      "minecraft",
+      "Minecraft"
+    ],
+    [
+      "steam",
+      "Steam"
+    ],
+    [
+      "playstation",
+      "PlayStation Network"
+    ],
+    [
+      "xbox",
+      "Xbox Network"
+    ],
+    [
+      "nintendo",
+      "Nintendo"
+    ],
+    [
+      "battlenet",
+      "Battle.net"
+    ],
+    [
+      "riot",
+      "Riot Games"
+    ]
+  ],
+  "ai": [
+    [
+      "chatgpt",
+      "ChatGPT"
+    ],
+    [
+      "claude",
+      "Claude"
+    ],
+    [
+      "gemini",
+      "Gemini"
+    ],
+    [
+      "copilot",
+      "Microsoft Copilot"
+    ],
+    [
+      "deepseek",
+      "DeepSeek"
+    ],
+    [
+      "perplexity",
+      "Perplexity"
+    ]
+  ],
+  "shopping": [
+    [
+      "aliexpress",
+      "AliExpress"
+    ],
+    [
+      "temu",
+      "Temu"
+    ],
+    [
+      "shein",
+      "SHEIN"
+    ]
+  ]
+};

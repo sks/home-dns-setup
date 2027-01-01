@@ -4,17 +4,21 @@ Control what each device on your Wi-Fi can reach, and when: kids' tablets, TVs,
 cameras and anything else. It also keeps a searchable history of which device
 looked up which site.
 
-This repo holds only setup instructions. The software is
-[Ferrite](https://github.com/koroblabs/ferrite-server) (open source, MIT), run from
-its ready-made Docker image. There is nothing to build.
+The software is [Ferrite](https://github.com/koroblabs/ferrite-server) (open source,
+MIT), run from its ready-made Docker image. There is nothing to build. This repo adds
+the setup guide and a way to keep your devices and rules in one file.
+
+**[Create your config file in the browser](https://sks.github.io/home-dns-setup/)**
 
 - [What you need](#what-you-need)
 - [1. Install](#1-install)
 - [2. Test with one device](#2-test-with-one-device)
 - [3. Switch the whole house over](#3-switch-the-whole-house-over)
 - [4. Set rules](#4-set-rules)
+- [Keep rules in a file](#keep-rules-in-a-file)
 - [5. Protect smart devices](#5-protect-smart-devices)
 - [6. Look up history](#6-look-up-history)
+- [Use an AI assistant](#use-an-ai-assistant)
 - [Looking after it](#looking-after-it)
 - [If something goes wrong](#if-something-goes-wrong)
 - [What this can't do](#what-this-cant-do)
@@ -118,6 +122,35 @@ With Kids at the top, Bedtime and Homework would never take effect.
 allowed** on and no schedule, move it to the top, and add the device. The
 **Pause** buttons do the opposite: they pause the *filtering*, so everything is allowed.
 
+## Keep rules in a file
+
+Instead of clicking through Ferrite, you can keep devices and rules in one file,
+`home.toml`, and track its changes in git.
+
+1. Create the file with the **[config page](https://sks.github.io/home-dns-setup/)**, or
+   copy [home.example.toml](home.example.toml) and edit it. The page runs in your
+   browser and sends nothing anywhere. It can also open a file you already have.
+2. Put it next to [apply.py](apply.py), on the box or any computer at home with
+   Python 3.11 or newer.
+3. If you set a password, also set an **API key** in **Settings → Access control**.
+   The script asks for it.
+4. Apply the file:
+
+```bash
+python3 apply.py home.toml
+```
+
+It lists what will change and asks before doing it. To only look, add `--check`.
+
+- **The file replaces all profiles in Ferrite**, including any you made there by
+  hand. They are listed as "remove" before you confirm.
+- Device names are added or changed, never removed.
+- All of Ferrite's ad and malware lists stay on for every profile.
+
+> **Keep `home.toml` in a private repo.** It shows your devices and when your family
+> is home. This repo ignores that file so it isn't committed here by accident. Never
+> put the API key in it.
+
 ## 5. Protect smart devices
 
 A camera or smart plug only needs a few addresses. Allow those and block the rest,
@@ -151,6 +184,35 @@ It is kept for 30 days in a database on the box. To change that, go to
 
 It records site names, not pages or messages. Tell the people in your home that
 it is on.
+
+## Use an AI assistant
+
+Ferrite has a built-in [MCP](https://modelcontextprotocol.io) server, so assistants
+such as Claude can answer "why doesn't this site work on the TV?" or "what did the
+camera look up today?". It is off by default.
+
+1. In **Settings → Access control**, set an **API key**.
+2. Under **AI assistants (MCP)**, turn on **Allow assistants to connect**.
+3. Connect your assistant. For Claude Code:
+
+```bash
+claude mcp add --transport http ferrite http://192.168.1.10/api/mcp --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+Other assistants need to support Streamable HTTP and a custom header. Use the same
+address and header. The assistant must run on your home network; don't open Ferrite
+to the internet for this.
+
+**To change rules,** let the assistant edit `home.toml`, then review the change and
+run `apply.py` yourself. Ferrite's MCP tools can't create profiles or schedules.
+With **Allow changes** on they can block or allow sites, pause filtering and move
+devices between profiles, but `apply.py` puts profiles back to what the file says.
+
+Before you turn it on:
+
+- **Your family's lookup history goes to the AI provider** when the assistant reads it.
+- **The API key gives full control of Ferrite**, even with **Allow changes** off. That
+  switch only limits the MCP tools. Only give the key to an assistant you trust.
 
 ## Looking after it
 

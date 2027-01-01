@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': the browser itself stops this page from sending data. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Home DNS config</title>
+<meta name="description" content="Choose which devices on your Wi-Fi can reach what, and when. Get a config file for Ferrite.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Home DNS config</h1>
+    <p>Choose what each device can reach, and when. Then download the file and apply it to
+    <a href="https://github.com/sks/home-dns-setup">your Ferrite box</a>.</p>
+  </div>
+  <p class="private">Nothing you enter leaves this page. It isn't saved either, so download the file before you close it.</p>
+</header>
+<main>
+  <div id="form"><noscript>This page needs JavaScript.</noscript></div>
+  <aside>
+    <div class="aside-head">
+      <h2>home.toml</h2>
+      <div class="row">
+        <button type="button" id="copy">Copy</button>
+        <button type="button" id="download" class="primary">Download</button>
+      </div>
+    </div>
+    <div id="problems" role="status"></div>
+    <pre id="preview" tabindex="0" aria-label="Your config file"></pre>
+    <details>
+      <summary>How to use the file</summary>
+      <ol>
+        <li>Put it next to <code>apply.py</code> from the <a href="https://github.com/sks/home-dns-setup">setup repo</a>.</li>
+        <li>Run <code>python3 apply.py home.toml</code>. It shows what will change and asks first.</li>
+        <li>Keep the file in a <strong>private</strong> repo. It lists your devices and routines.</li>
+      </ol>
+    </details>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

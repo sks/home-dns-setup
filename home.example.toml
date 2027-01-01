@@ -1,0 +1,62 @@
+# Your devices and rules. Copy this file to home.toml, edit it, then run:
+#   python3 apply.py home.toml
+
+ferrite = "http://192.168.1.10"     # the box Ferrite runs on
+
+
+# ── Devices ──────────────────────────────────────────────────────────────────
+# name = "MAC address". Find it on Ferrite's Clients page or in the device's
+# Wi-Fi settings. An IP address also works, if it never changes.
+
+[devices]
+kid-tablet = "aa:bb:cc:dd:ee:01"
+kid-phone  = "aa:bb:cc:dd:ee:02"
+tv         = "aa:bb:cc:dd:ee:03"
+camera     = "aa:bb:cc:dd:ee:04"
+
+# Names for several devices at once. Optional.
+[groups]
+kids = ["kid-tablet", "kid-phone"]
+
+
+# ── Profiles ─────────────────────────────────────────────────────────────────
+# ORDER MATTERS: each device gets the first profile in this file that is on now.
+# Put scheduled profiles above the always-on ones.
+#
+#   devices           device and group names
+#   when              "daily 21:30-07:00", "mon-fri 16:00-18:00", "sat,sun 08:00-10:00"
+#                     Leave out for always on. Days are the days it starts on.
+#   block_everything  true = only names in "allow" work
+#   allow             names to allow; "ring.com" also covers "api.ring.com"
+#   block             names to block
+#   block_services    apps: "tiktok", "roblox", "youtube"... (see: apply.py --services)
+#   block_categories  "video", "social", "gaming", "messaging", "music", "ai", "shopping"
+#   safe_search       true = filtered search results
+#   youtube           "off", "moderate" or "strict"
+
+[[profiles]]
+name = "Bedtime"
+devices = ["kids", "tv"]
+when = ["daily 21:30-07:00"]
+block_everything = true
+
+[[profiles]]
+name = "Homework"
+devices = ["kids"]
+when = ["mon-fri 16:00-18:00"]
+block_categories = ["video", "social", "gaming"]
+safe_search = true
+youtube = "moderate"
+
+[[profiles]]
+name = "Kids"
+devices = ["kids"]
+block_services = ["tiktok", "instagram", "snapchat", "discord"]
+safe_search = true
+youtube = "moderate"
+
+[[profiles]]
+name = "Camera"
+devices = ["camera"]
+block_everything = true
+allow = ["ring.com"]

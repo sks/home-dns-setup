@@ -1,0 +1,4 @@
+# Your own config holds device addresses and family routines. This repo is
+# public, so keep that file in a private one.
+home.toml
+__pycache__/
