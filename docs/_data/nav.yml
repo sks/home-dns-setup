@@ -15,6 +15,7 @@
     - {url: /config-file/, title: Keep rules in a file}
     - {url: /smart-devices/, title: Protect smart devices}
     - {url: /history/, title: Look up history}
+    - {url: /easy-names/, title: Use easy names}
     - {url: /ai-assistant/, title: Use an AI assistant}
 - group: Help
   pages:

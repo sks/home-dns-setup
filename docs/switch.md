@@ -23,3 +23,7 @@ Turn DHCP off on the router, then on in Ferrite's **DHCP** page. Never run both.
 ## Undo it
 
 Set the router's DNS back to automatic.
+
+## Next
+
+Give the box [an easy name]({{ '/easy-names/' | relative_url }}), then [set your rules]({{ '/rules/' | relative_url }}).

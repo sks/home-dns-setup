@@ -15,7 +15,7 @@ ready-made Docker image, on a Raspberry Pi, a mini PC or an old laptop.
 | --- | --- |
 | New to this | [What is DNS?](https://productionnotes.dev/home-dns-setup/what-is-dns/) · [What it can't do](https://productionnotes.dev/home-dns-setup/limits/) |
 | Set up | [Checklist](https://productionnotes.dev/home-dns-setup/checklist/) · [Old laptop](https://productionnotes.dev/home-dns-setup/old-laptop/) · [Install](https://productionnotes.dev/home-dns-setup/install/) · [Switch your home over](https://productionnotes.dev/home-dns-setup/switch/) |
-| Use | [Rules](https://productionnotes.dev/home-dns-setup/rules/) · [Rules in a file](https://productionnotes.dev/home-dns-setup/config-file/) · [Smart devices](https://productionnotes.dev/home-dns-setup/smart-devices/) · [History](https://productionnotes.dev/home-dns-setup/history/) · [AI assistant](https://productionnotes.dev/home-dns-setup/ai-assistant/) |
+| Use | [Rules](https://productionnotes.dev/home-dns-setup/rules/) · [Rules in a file](https://productionnotes.dev/home-dns-setup/config-file/) · [Smart devices](https://productionnotes.dev/home-dns-setup/smart-devices/) · [History](https://productionnotes.dev/home-dns-setup/history/) · [Easy names](https://productionnotes.dev/home-dns-setup/easy-names/) · [AI assistant](https://productionnotes.dev/home-dns-setup/ai-assistant/) |
 | Help | [Update and back up](https://productionnotes.dev/home-dns-setup/upkeep/) · [Fix problems](https://productionnotes.dev/home-dns-setup/fix-problems/) |
 
 ## Know Docker already?
