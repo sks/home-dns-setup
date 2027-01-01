@@ -10,6 +10,7 @@ the setup guide and a way to keep your devices and rules in one file.
 
 **[Create your config file in the browser](https://sks.github.io/home-dns-setup/)**
 
+- [New to this? Start here](#new-to-this-start-here)
 - [What you need](#what-you-need)
 - [1. Install](#1-install)
 - [2. Test with one device](#2-test-with-one-device)
@@ -23,15 +24,85 @@ the setup guide and a way to keep your devices and rules in one file.
 - [If something goes wrong](#if-something-goes-wrong)
 - [What this can't do](#what-this-cant-do)
 
-## How it works
+## New to this? Start here
 
-Devices use DNS to turn a name such as `youtube.com` into an address. Your router
-tells every device to ask this box instead, and the box decides who gets an answer.
+You don't need to know how the internet works to use this. Five minutes here will
+make the rest easier, though.
+
+### The internet works like phone calls
+
+To call Grandma, you tap "Grandma" in your contacts. Your phone can't dial a name,
+so it looks up her number and calls that.
+
+The internet works the same way. Every website has a number, called an **IP
+address**, such as `203.0.113.7`. People remember names like `youtube.com`, and
+computers need the number. **DNS** is the contacts list that turns one into the other.
+
+So when a child opens YouTube on a tablet:
+
+1. The tablet asks DNS, "What's the number for `youtube.com`?"
+2. DNS answers with the number.
+3. The tablet connects to that number, and the video plays.
+
+This happens in a fraction of a second, for every app and website. TVs, cameras and
+smart plugs do it too, often when nobody is using them.
+
+### What this project does
+
+Normally your internet provider runs that contacts list and answers everyone. Here,
+you keep your own at home, on a small computer, and **you decide who gets which
+numbers**:
 
 ```
-phone, TV, camera  ──asks──▶  this box  ──allowed──▶  internet DNS
-                                  └──────blocked──▶  no answer
+Tablet at 4 pm:   "Number for youtube.com?"   →  "Here you go."
+Tablet at 10 pm:  "Number for youtube.com?"   →  "No such number."   (bedtime)
+Camera:           "Number for its maker?"     →  "Here you go."
+Camera:           "Number for a stranger?"    →  "No such number."
 ```
+
+No number, no connection. It also writes down who asked for what, which gives you
+the history.
+
+The same comparison shows the limits:
+
+- **It sees who was called, not what was said.** You can see that a tablet looked up
+  `youtube.com`, but not which video it played.
+- **Someone who already has the number can still call.** An app can sometimes connect
+  without asking.
+- **Someone can use a different contacts list.** Mobile data and VPN apps do that, so
+  your rules don't apply to them.
+
+### Words you will see
+
+| Word | What it means |
+| --- | --- |
+| **Router** | The box that gives your home Wi-Fi. Often called the modem. |
+| **IP address** | A device's or website's number. A device's number at home can change. |
+| **MAC address** | A device's ID on your Wi-Fi, such as `aa:bb:cc:dd:ee:ff`. It is how rules find the right device. |
+| **Domain** | A website's name, such as `youtube.com`. |
+| **DNS** | The contacts list that turns names into numbers. |
+| **DHCP** | How the router gives each device its number, and tells it which contacts list to use. |
+| **Ferrite** | The program in this project that runs your own contacts list. |
+| **Docker** | A way to run a program without installing all its parts yourself. |
+
+### Learn more
+
+- **Comic:** [How DNS works](https://howdns.works/) by DNSimple. The friendliest place
+  to start.
+- **Videos:** [What is the Internet?](https://www.youtube.com/watch?v=Dxcc6ycZ73M) and
+  [IP Addresses & DNS](https://www.youtube.com/watch?v=5o8CwafCxnU) from Code.org. Good
+  to watch with kids.
+- **Article:** [How does the Internet work?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work)
+  by Mozilla.
+- **More detail:** [What is DNS?](https://www.cloudflare.com/learning/dns/what-is-dns/)
+  by Cloudflare.
+- **For parents:** [Parental control guides](https://www.internetmatters.org/parental-controls/)
+  by Internet Matters, for the settings on phones, consoles and apps. They work well
+  alongside this.
+
+**Not comfortable with the setup itself?** Installing takes some typing of commands.
+Ask a technical friend to do steps 1 to 3. After that, you can manage the rules
+in a web page.
 
 ## What you need
 
