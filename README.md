@@ -1,0 +1,217 @@
+# Home DNS setup
+
+Control what each device on your Wi-Fi can reach, and when: kids' tablets, TVs,
+cameras and anything else. It also keeps a searchable history of which device
+looked up which site.
+
+This repo holds only setup instructions. The software is
+[Ferrite](https://github.com/koroblabs/ferrite-server) (open source, MIT), run from
+its ready-made Docker image. There is nothing to build.
+
+- [What you need](#what-you-need)
+- [1. Install](#1-install)
+- [2. Test with one device](#2-test-with-one-device)
+- [3. Switch the whole house over](#3-switch-the-whole-house-over)
+- [4. Set rules](#4-set-rules)
+- [5. Protect smart devices](#5-protect-smart-devices)
+- [6. Look up history](#6-look-up-history)
+- [Looking after it](#looking-after-it)
+- [If something goes wrong](#if-something-goes-wrong)
+- [What this can't do](#what-this-cant-do)
+
+## How it works
+
+Devices use DNS to turn a name such as `youtube.com` into an address. Your router
+tells every device to ask this box instead, and the box decides who gets an answer.
+
+```
+phone, TV, camera  ──asks──▶  this box  ──allowed──▶  internet DNS
+                                  └──────blocked──▶  no answer
+```
+
+## What you need
+
+- A small computer that is **always on**: a Raspberry Pi 3 or newer, or a mini PC.
+- **64-bit Linux** on it, such as Raspberry Pi OS (64-bit), Debian or Ubuntu.
+- A network cable from it to your router, if possible.
+- The password for your router's settings page.
+
+Don't use Docker on a Mac or Windows PC for this. It hides which device is
+asking, so rules for single devices don't work.
+
+The examples use `192.168.1.10` for the box. Use your own box's address instead.
+
+## 1. Install
+
+**Give the box a fixed address.** In your router's settings, find **DHCP
+reservation** (or "address reservation") and reserve an address for the box. If
+it changed later, the whole house would lose internet.
+
+On the box, check that it is 64-bit. This should print `aarch64` or `x86_64`:
+
+```bash
+uname -m
+```
+
+Install Docker with the official guide for [Debian and 64-bit Raspberry Pi OS](https://docs.docker.com/engine/install/debian/)
+or [Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
+
+Put the [docker-compose.yml](docker-compose.yml) from this repo in a folder on the
+box, then start it from that folder:
+
+```bash
+sudo docker compose up -d
+```
+
+The first start downloads Ferrite and can take a few minutes. Then open
+`http://192.168.1.10` in a browser.
+
+> **Set a password now**, in **Settings → Access control**. Until you do, anyone on your
+> Wi-Fi can change the rules and read the history.
+
+## 2. Test with one device
+
+Don't change the router yet. On one phone, open the settings for your Wi-Fi
+network, set DNS to manual, and enter `192.168.1.10` as the **only** server.
+
+Open a few websites. The phone should appear under **Clients**, and its lookups
+under **Query log**. If they don't, see [below](#if-something-goes-wrong).
+
+## 3. Switch the whole house over
+
+In your router's settings, open the **DHCP** or **LAN** page (not WAN or Internet):
+
+1. Set the primary DNS server to `192.168.1.10`.
+2. Leave the secondary DNS empty, or enter `192.168.1.10` again. **Don't** enter
+   another server such as `8.8.8.8`: devices would use it too and skip your rules.
+3. If your router has IPv6 on, stop it from handing out its own IPv6 DNS server.
+   Otherwise devices can skip your rules that way.
+4. Save, then turn Wi-Fi off and on again on each device.
+
+**Your router won't let you change DNS?** Ferrite can hand out addresses instead.
+Turn DHCP off on the router, then on in Ferrite's **DHCP** page. Never run both.
+
+**To undo it all,** set the router's DNS back to automatic.
+
+## 4. Set rules
+
+First give your devices clear names on the **Clients** page. Then go to
+**Profiles → Add profile**, pick the devices, choose the settings and press
+**Save profiles**.
+
+| For | Schedule | Settings |
+| --- | --- | --- |
+| **Bedtime** | Every day, 21:30 to 07:00 | Turn on **Block everything except allowed** |
+| **Homework** | Mon to Fri, 16:00 to 18:00 | In **Blocked services**, pick video, social and games. Turn on SafeSearch and set YouTube to Moderate. |
+| **Kids** | None (always on) | Block the services you don't want. Turn on SafeSearch and set YouTube to Moderate. |
+
+**The order matters.** Only one profile applies to a device at a time: the first
+in the list that is on now. Use the arrows to put them in this order:
+
+1. Bedtime
+2. Homework
+3. Kids
+
+With Kids at the top, Bedtime and Homework would never take effect.
+
+**Blocking a device right now:** make a profile with **Block everything except
+allowed** on and no schedule, move it to the top, and add the device. The
+**Pause** buttons do the opposite: they pause the *filtering*, so everything is allowed.
+
+## 5. Protect smart devices
+
+A camera or smart plug only needs a few addresses. Allow those and block the rest,
+so it can't look up anything else if it is ever hacked.
+
+1. Use the device normally for about three days. Try all of its features.
+2. Open **Query log**, filter by the device, and note the names it uses. Most
+   belong to its maker, such as `ring.com` for a Ring camera.
+3. Add a profile for that one device.
+4. Under **Allow for these devices**, add the names. `ring.com` also covers
+   `api.ring.com` and everything else under it.
+5. Turn on **Block everything except allowed**, and save.
+6. Check that the device still works. If not, look for blocked names in its
+   **Query log** and add the ones it needs.
+
+Don't allow `dns.google`, `cloudflare-dns.com` or similar names. They let a device
+get around your rules. Be careful with shared names such as `amazonaws.com` too:
+add the full name the device uses, not the short one.
+
+Also put smart devices on your router's **guest network** if you can, as long as
+they can still reach this box. Blocking DNS doesn't stop them from reaching your
+other devices.
+
+## 6. Look up history
+
+**Query log** shows which device looked up which name and when, including blocked
+ones. Filter it by device, name or time.
+
+It is kept for 30 days in a database on the box. To change that, go to
+**Settings → General → Log retention**; `0` keeps it forever.
+
+It records site names, not pages or messages. Tell the people in your home that
+it is on.
+
+## Looking after it
+
+Update, from the folder with `docker-compose.yml`:
+
+```bash
+sudo docker compose pull
+```
+
+```bash
+sudo docker compose up -d --force-recreate
+```
+
+Back up your settings in **Settings → System**. The backup doesn't include history.
+
+See what it is doing:
+
+```bash
+sudo docker compose logs --tail 50
+```
+
+## If something goes wrong
+
+| Problem | Try this |
+| --- | --- |
+| The whole house has no internet | Check that the box is on. For a quick fix, set the router's DNS back to automatic. |
+| It won't start: port 53 in use | Common on Ubuntu, where `systemd-resolved` uses it. See [Port 53 in use](#port-53-in-use). |
+| A device isn't in **Clients** | Turn its Wi-Fi off and on. Check that it has no second DNS server, VPN or private DNS. |
+| All devices look like one | Docker isn't using host networking. Use the compose file here, on Linux. |
+| A rule doesn't work | Check the profile order and the box's time, shown next to **Schedule**. Apps that are already connected can keep going for a while. |
+| A device lost its rules | Its Wi-Fi address changed. In the phone's settings for your network, set the private Wi-Fi address to *Fixed*, or off. |
+
+### Port 53 in use
+
+On Ubuntu, set `DNSStubListener=no` in `/etc/systemd/resolved.conf`. Then point the
+box at its real DNS servers, or it will lose its own internet names:
+
+```bash
+sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+```
+
+```bash
+sudo systemctl restart systemd-resolved
+```
+
+Then start Ferrite again.
+
+## What this can't do
+
+DNS blocking is a useful layer, not complete security.
+
+- **VPNs and mobile data** go around it.
+- **Encrypted DNS** goes around it. On Android, set Private DNS to off. For Apple
+  devices, turn on **Turn off iCloud Private Relay** in Ferrite's settings.
+- **Direct connections** to an IP address, without a name, aren't blocked.
+- **Devices at home can still reach each other.**
+
+To close more gaps, block outgoing ports 53 and 853 in your router's firewall for
+every device except this box.
+
+## Credits
+
+[Ferrite](https://github.com/koroblabs/ferrite-server) is made by Korob Labs and
+licensed under MIT.
