@@ -1,35 +1,8 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
-<meta name="color-scheme" content="light dark">
-<title>What is DNS? A simple guide for parents and home Wi-Fi</title>
-<meta name="description" content="DNS explained without jargon: how the internet finds websites, and how you can use it to set bedtimes, block apps and protect smart devices at home.">
-<link rel="canonical" href="https://productionnotes.dev/home-dns-setup/what-is-dns/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="What is DNS? A simple guide for parents and home Wi-Fi">
-<meta property="og:description" content="How the internet finds websites, explained with your phone's contacts list, and how to use it to manage your home Wi-Fi.">
-<meta property="og:url" content="https://productionnotes.dev/home-dns-setup/what-is-dns/">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "What is DNS? A simple guide for parents and home Wi-Fi",
-  "description": "How the internet finds websites, explained with your phone's contacts list, and how to use it to manage your home Wi-Fi.",
-  "datePublished": "2027-01-01",
-  "inLanguage": "en",
-  "mainEntityOfPage": "https://productionnotes.dev/home-dns-setup/what-is-dns/"
-}
-</script>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="../style.css?v=2">
-</head>
-<body>
-<article class="guide">
-<h1>What is DNS? A simple guide for your home</h1>
+---
+title: "What is DNS? A simple guide for your home"
+seo_title: "What is DNS? A simple guide for parents"
+description: "DNS explained without jargon: how the internet finds websites, and how you can use it to set bedtimes, block apps and protect smart devices at home."
+---
 <p class="lead">DNS is the internet's contacts list. It turns a name you know, such as
 <code>youtube.com</code>, into the number a computer needs. If you run that list at home,
 you can decide what each device on your Wi-Fi can reach, and when.</p>
@@ -53,29 +26,22 @@ plugs do it too, often when nobody is using them.</p>
 <p>Normally your internet provider runs the contacts list and answers everyone. You can keep
 your own at home instead, on a small computer, and <strong>decide who gets which
 numbers</strong>:</p>
-<div class="table"><table>
+<table>
 <thead><tr><th>Who asks</th><th>For the number of</th><th>Answer</th></tr></thead>
 <tbody>
 <tr><td>Tablet at 4 pm</td><td>youtube.com</td><td>Here you go</td></tr>
 <tr><td>Tablet at 10 pm (bedtime)</td><td>youtube.com</td><td>No such number</td></tr>
 <tr><td>Camera</td><td>its maker</td><td>Here you go</td></tr>
 <tr><td>Camera</td><td>a stranger</td><td>No such number</td></tr>
-</tbody></table></div>
+</tbody></table>
 <p>No number, no connection. It can also write down who asked for what, so you can look up
 which device tried to reach which site.</p>
 
-<h2>What DNS blocking can't do</h2>
-<p>The same comparison shows the limits:</p>
-<ul>
-<li><strong>It sees who was called, not what was said.</strong> You can see that a tablet
-looked up <code>youtube.com</code>, but not which video it played.</li>
-<li><strong>Someone who already has the number can still call.</strong> An app can sometimes
-connect without asking.</li>
-<li><strong>Someone can use a different contacts list.</strong> Mobile data and VPN apps do
-that, so your rules don't apply to them.</li>
-</ul>
-<p>It works best alongside the settings on phones, consoles and apps, and a conversation with
-your kids.</p>
+<h2>It has limits</h2>
+<p>It sees who was called, not what was said. You can see that a tablet looked up
+<code>youtube.com</code>, but not which video it played. Mobile data and VPN apps use a different
+contacts list, so your rules don't apply to them.
+<a href="{{ '/limits/' | relative_url }}">See what it can't do</a>.</p>
 
 <h2>Words you will see</h2>
 <dl>
@@ -94,9 +60,9 @@ your kids.</p>
 an afternoon. Installing takes some typing of commands, so you may want a technical friend for
 that part. After that, you manage the rules in a web page.</p>
 <ol>
-<li><a href="https://github.com/sks/home-dns-setup#before-you-start">Go through the checklist</a></li>
-<li><a href="https://github.com/sks/home-dns-setup#1-install">Follow the setup guide</a></li>
-<li><a href="../">Choose your devices and rules</a></li>
+<li><a href="{{ '/checklist/' | relative_url }}">Go through the checklist</a></li>
+<li><a href="{{ '/install/' | relative_url }}">Follow the setup guide</a></li>
+<li><a href="{{ '/config/' | relative_url }}">Choose your devices and rules</a></li>
 </ol>
 
 <h2>Learn more</h2>
@@ -108,6 +74,3 @@ that part. After that, you manage the rules in a web page.</p>
 <li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/">What is DNS?</a> by Cloudflare, with more detail.</li>
 <li><a href="https://www.internetmatters.org/parental-controls/">Parental control guides</a> by Internet Matters, for phones, consoles and apps.</li>
 </ul>
-</article>
-</body>
-</html>

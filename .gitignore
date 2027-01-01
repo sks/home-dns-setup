@@ -2,3 +2,7 @@
 # public, so keep that file in a private one.
 home.toml
 __pycache__/
+
+# Local site builds
+docs/_site/
+docs/.jekyll-cache/

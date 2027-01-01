@@ -1,0 +1,22 @@
+# The guide's pages, in reading order. The menu and the next/previous links use this.
+- group: Understand
+  pages:
+    - {url: /what-is-dns/, title: What is DNS?}
+    - {url: /limits/, title: What it can't do}
+- group: Set up
+  pages:
+    - {url: /checklist/, title: Before you start}
+    - {url: /old-laptop/, title: Reuse an old laptop}
+    - {url: /install/, title: Install and test}
+    - {url: /switch/, title: Switch your home over}
+- group: Use
+  pages:
+    - {url: /rules/, title: Set rules}
+    - {url: /config-file/, title: Keep rules in a file}
+    - {url: /smart-devices/, title: Protect smart devices}
+    - {url: /history/, title: Look up history}
+    - {url: /ai-assistant/, title: Use an AI assistant}
+- group: Help
+  pages:
+    - {url: /upkeep/, title: Update and back up}
+    - {url: /fix-problems/, title: Fix problems}

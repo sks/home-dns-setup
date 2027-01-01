@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': the browser itself stops these pages from sending data. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark">
+{%- assign canonical = page.url | absolute_url %}
+<title>{{ page.seo_title | default: page.title | escape }}{% unless page.url == "/" %} | {{ site.title }}{% endunless %}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{% if page.layout == 'guide' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page.seo_title | default: page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta name="twitter:card" content="summary">
+{%- if page.layout == 'guide' %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": {{ page.title | jsonify }}, "description": {{ page.description | jsonify }}, "inLanguage": "en", "mainEntityOfPage": {{ canonical | jsonify }}}
+</script>
+{%- endif %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b57'/%3E%3Cpath d='M8 11h16M8 16h10M8 21h13' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+{%- assign v = site.time | date: '%s' %}
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ v }}">
+{%- if page.app %}
+<link rel="stylesheet" href="{{ '/config/config.css' | relative_url }}?v={{ v }}">
+{%- endif %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site-head">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="Main">
+    <a href="{{ '/what-is-dns/' | relative_url }}">Guide</a>
+    <a href="{{ '/config/' | relative_url }}"{% if page.app %} aria-current="page"{% endif %}>Rule builder</a>
+    <a href="https://github.com/sks/home-dns-setup">GitHub</a>
+  </nav>
+</div>
+{{ content }}
+<div class="site-foot">
+  <p>Runs on <a href="https://github.com/koroblabs/ferrite-server">Ferrite</a>, free and open source, made by Korob Labs.
+  This guide is a separate project.</p>
+</div>
+{%- if page.app %}
+<script type="module" src="app.js?v={{ v }}"></script>
+{%- else %}
+<script src="{{ '/site.js' | relative_url }}?v={{ v }}" defer></script>
+{%- endif %}
+</body>
+</html>

@@ -1,50 +1,53 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- connect-src 'none': the browser itself stops this page from sending data. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="light dark">
-<title>Home DNS config</title>
-<meta name="description" content="Choose which devices on your Wi-Fi can reach what, and when. Get a config file for Ferrite.">
-<link rel="canonical" href="https://productionnotes.dev/home-dns-setup/">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=2">
-</head>
-<body>
-<header>
-  <div>
-    <h1>Home DNS config</h1>
-    <p>Choose what each device can reach, and when. Then download the file and apply it to
-    <a href="https://github.com/sks/home-dns-setup">your Ferrite box</a>.
-    New to this? <a href="what-is-dns/">Read what DNS is, in plain language</a>.</p>
-  </div>
-  <p class="private">Nothing you enter leaves this page. It isn't saved either, so download the file before you close it.</p>
-</header>
-<main>
-  <div id="form"><noscript>This page needs JavaScript.</noscript></div>
-  <aside>
-    <div class="aside-head">
-      <h2>home.toml</h2>
-      <div class="row">
-        <button type="button" id="copy">Copy</button>
-        <button type="button" id="download" class="primary">Download</button>
-      </div>
+---
+layout: default
+title: Home DNS setup
+seo_title: Control your home Wi-Fi by device and time of day
+description: Free guide to set bedtimes, block apps and protect smart devices on your home Wi-Fi. Runs on a Raspberry Pi or an old laptop.
+---
+<main id="content" class="home">
+  <div class="hero">
+    <h1>Decide what each device on your Wi-Fi can reach, and when</h1>
+    <p>Set a bedtime for the kids' tablets. Keep homework hours quiet. Stop a camera from talking to
+    strangers. It's free, and runs on a Raspberry Pi or an old laptop at home.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ '/checklist/' | relative_url }}">Start setting up</a>
+      <a class="button" href="{{ '/what-is-dns/' | relative_url }}">New to this? Read the basics</a>
     </div>
-    <div id="problems" role="status"></div>
-    <pre id="preview" tabindex="0" aria-label="Your config file"></pre>
-    <details>
-      <summary>How to use the file</summary>
-      <ol>
-        <li>Put it next to <code>apply.py</code> from the <a href="https://github.com/sks/home-dns-setup">setup repo</a>.</li>
-        <li>Run <code>python3 apply.py home.toml</code>. It shows what will change and asks first.</li>
-        <li>Keep the file in a <strong>private</strong> repo. It lists your devices and routines.</li>
-      </ol>
-    </details>
-  </aside>
+  </div>
+
+  <figure class="day">
+    <figcaption>A weekday at home, as an example</figcaption>
+    <div class="hours" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+    <dl>
+      <div><dt>Kid's tablet</dt><dd><span class="bar open"><i class="sleep early"></i><i class="work"></i><i class="sleep late"></i></span>
+        <span class="say">Off from 9:30 pm to 7 am. No video, social media or games from 4 to 6 pm.</span></dd></div>
+      <div><dt>TV</dt><dd><span class="bar open"><i class="sleep early"></i><i class="sleep late"></i></span>
+        <span class="say">Off from 9:30 pm to 7 am.</span></dd></div>
+      <div><dt>Camera</dt><dd><span class="bar maker"></span><span class="say">Only its maker, all day.</span></dd></div>
+      <div><dt>Your laptop</dt><dd><span class="bar open"></span><span class="say">No limits.</span></dd></div>
+    </dl>
+  </figure>
+
+  <section>
+    <h2>What you can do</h2>
+    <div class="features">
+      <a href="{{ '/rules/' | relative_url }}"><strong>Set hours and block apps</strong><span>Different rules for each person's devices, on the days and times you choose.</span></a>
+      <a href="{{ '/smart-devices/' | relative_url }}"><strong>Protect smart devices</strong><span>Let cameras, TVs and plugs reach what they need, and nothing else.</span></a>
+      <a href="{{ '/history/' | relative_url }}"><strong>See who looked up what</strong><span>Search the history by device, website or time. It stays in your home.</span></a>
+      <a href="{{ '/config-file/' | relative_url }}"><strong>Keep your rules in one file</strong><span>Make it in the browser, save it in git, and apply it with one command.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to set it up</h2>
+    <ol class="steps">
+      <li><a href="{{ '/checklist/' | relative_url }}">Go through the checklist</a><span>Equipment, router and devices. Nothing changes yet.</span></li>
+      <li><a href="{{ '/install/' | relative_url }}">Install it and test with one phone</a><span>On a Raspberry Pi, a mini PC or <a href="{{ '/old-laptop/' | relative_url }}">an old laptop</a>.</span></li>
+      <li><a href="{{ '/switch/' | relative_url }}">Switch your home over</a><span>One setting on your router, easy to undo.</span></li>
+      <li><a href="{{ '/config/' | relative_url }}">Choose your rules</a><span>Start from Bedtime, Homework or Kids, and change what you like.</span></li>
+    </ol>
+  </section>
+
+  <p class="honest"><strong>It's a helpful layer, not a wall.</strong> Mobile data and VPN apps go around it.
+  <a href="{{ '/limits/' | relative_url }}">See what it can't do</a> before you rely on it.</p>
 </main>
-<script type="module" src="app.js"></script>
-</body>
-</html>

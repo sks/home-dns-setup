@@ -1,0 +1,38 @@
+---
+layout: default
+app: true
+title: Rule builder
+seo_title: Make your home Wi-Fi rules in the browser
+description: Choose which devices on your Wi-Fi can reach what, and when. Get a config file for Ferrite. Nothing you enter leaves the page.
+---
+<div class="app-head">
+  <div>
+    <h1>Rule builder</h1>
+    <p>Choose what each device can reach, and when. Then download the file and apply it to
+    <a href="{{ '/install/' | relative_url }}">your Ferrite box</a>.
+    New to this? <a href="{{ '/what-is-dns/' | relative_url }}">Read what DNS is, in plain language</a>.</p>
+  </div>
+  <p class="private">Nothing you enter leaves this page. It isn't saved either, so download the file before you close it.</p>
+</div>
+<main id="content" class="app">
+  <div id="form"><noscript>This page needs JavaScript.</noscript></div>
+  <aside>
+    <div class="aside-head">
+      <h2>home.toml</h2>
+      <div class="row">
+        <button type="button" id="copy">Copy</button>
+        <button type="button" id="download" class="primary">Download</button>
+      </div>
+    </div>
+    <div id="problems" role="status"></div>
+    <pre id="preview" tabindex="0" aria-label="Your config file"></pre>
+    <details>
+      <summary>How to use the file</summary>
+      <ol>
+        <li>Put it next to <code>apply.py</code>. <a href="{{ '/config-file/' | relative_url }}">Where to get it</a>.</li>
+        <li>Run <code>python3 apply.py home.toml</code>. It shows what will change and asks first.</li>
+        <li>Keep the file in a <strong>private</strong> repo. It lists your devices and routines.</li>
+      </ol>
+    </details>
+  </aside>
+</main>

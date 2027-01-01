@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- assign flat = "" | split: "" -%}
+{%- for g in site.data.nav -%}{%- for p in g.pages -%}{%- assign flat = flat | push: p -%}{%- endfor -%}{%- endfor -%}
+{%- for p in flat -%}{%- if p.url == page.url -%}
+  {%- assign before = forloop.index0 | minus: 1 -%}{%- assign after = forloop.index0 | plus: 1 -%}
+  {%- if before >= 0 -%}{%- assign prev = flat[before] -%}{%- endif -%}
+  {%- assign next = flat[after] -%}
+{%- endif -%}{%- endfor -%}
+{%- capture menu -%}
+{%- for g in site.data.nav %}
+<p class="menu-group">{{ g.group }}</p>
+<ul>
+{%- for p in g.pages %}
+<li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+{%- endcapture -%}
+<div class="guide">
+  <nav class="menu" aria-label="Guide">{{ menu }}</nav>
+  <details class="menu-small"><summary>All guide pages</summary><nav aria-label="Guide, small screens">{{ menu }}</nav></details>
+  <main id="content" class="prose">
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+    <nav class="pager" aria-label="Next and previous">
+      {%- if prev %}<a class="prev" href="{{ prev.url | relative_url }}"><small>Previous</small>{{ prev.title }}</a>{% endif %}
+      {%- if next %}<a class="next" href="{{ next.url | relative_url }}"><small>Next</small>{{ next.title }}</a>{% endif %}
+    </nav>
+  </main>
+</div>

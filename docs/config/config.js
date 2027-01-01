@@ -19,7 +19,7 @@ export function dayText(days) {
 
 export function toToml(state) {
   const out = [
-    "# Made with the Home DNS config page. Apply it with:",
+    "# Made with the Home DNS rule builder. Apply it with:",
     "#   python3 apply.py home.toml",
     "",
     `ferrite = ${str(state.ferrite.trim())}`,

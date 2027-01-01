@@ -1,0 +1,13 @@
+# GitHub Pages builds this folder with Jekyll. Each page is a Markdown file.
+title: Home DNS setup
+url: https://productionnotes.dev
+baseurl: /home-dns-setup
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+defaults:
+  - scope: {path: ""}
+    values: {layout: guide}
