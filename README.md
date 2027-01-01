@@ -12,6 +12,7 @@ the setup guide and a way to keep your devices and rules in one file.
 
 - [New to this? Start here](#new-to-this-start-here)
 - [Before you start: checklist](#before-you-start)
+- [Reuse an old laptop](#reuse-an-old-laptop)
 - [1. Install](#1-install)
 - [2. Test with one device](#2-test-with-one-device)
 - [3. Switch the whole house over](#3-switch-the-whole-house-over)
@@ -112,7 +113,7 @@ print this page or copy the list into your notes.
 **Get the equipment**
 
 - [ ] A small computer that can stay **on all the time**: a Raspberry Pi 3 or newer,
-      or a mini PC. A computer running macOS or Windows won't work, because Docker
+      a mini PC, or an [old laptop](#reuse-an-old-laptop). A computer running macOS or Windows won't work, because Docker
       on those hides which device is asking.
 - [ ] **64-bit Linux** installed on it, such as Raspberry Pi OS (64-bit), Debian or
       Ubuntu.
@@ -156,6 +157,58 @@ print this page or copy the list into your notes.
 
 The examples below use `192.168.1.10` for the small computer, called "the box". Use
 your own box's address instead.
+
+## Reuse an old laptop
+
+An old Windows laptop works well, and its battery keeps it running through short power
+cuts. Most laptops from 2010 or later are fine. Using something else? Skip to
+[Install](#1-install).
+
+> **This erases everything on the laptop.** Copy off any photos and files you want first.
+
+You also need a USB stick of 2 GB or more, which is erased too, and another computer
+to prepare it.
+
+1. **Check that the laptop is 64-bit.** In Windows, open **Settings → System → About**
+   and look at **System type**. It should say "x64-based processor".
+2. **Look at the battery.** If the case bulges or the touchpad is lifting, don't use the
+   laptop. A swollen battery is a fire risk.
+3. **Make the USB stick.** On the other computer, download the **amd64** network install
+   image from [Debian](https://www.debian.org/distrib/netinst) and write it to the stick
+   with [Etcher](https://etcher.io/).
+4. **Start the laptop from the stick.** Plug the laptop into your router with a cable, put
+   the stick in, turn it on, and press the boot menu key repeatedly. It is often F12, F9
+   or Esc.
+5. **Install Debian**, following the screens. These answers matter:
+   - **Root password:** leave it **empty**. Your own account can then run the `sudo`
+     commands in this guide.
+   - **Disks:** use the entire disk, and check that it is the laptop's own disk.
+   - **Software:** untick the desktop, and tick **SSH server** and **standard system
+     utilities**.
+6. **Keep it awake with the lid closed.** Sign in on the laptop and run these:
+
+```bash
+sudo mkdir -p /etc/systemd/logind.conf.d
+```
+
+```bash
+printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n' | sudo tee /etc/systemd/logind.conf.d/lid.conf
+```
+
+```bash
+sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+```
+
+```bash
+sudo reboot
+```
+
+7. **Test it.** Find the laptop's address with `hostname -I`. From another computer, run
+   `ssh yourname@that-address`, close the lid, and wait ten minutes. If you can still type
+   commands, it works, and you can do the rest of the setup from that computer.
+
+Leave it plugged in, on a hard surface with air around it. Look at the battery every few
+months.
 
 ## 1. Install
 
