@@ -8,7 +8,7 @@ The software is [Ferrite](https://github.com/koroblabs/ferrite-server) (open sou
 MIT), run from its ready-made Docker image. There is nothing to build. This repo adds
 the setup guide and a way to keep your devices and rules in one file.
 
-**[Create your config file in the browser](https://sks.github.io/home-dns-setup/)**
+**[Create your config file in the browser](https://productionnotes.dev/home-dns-setup/)**
 
 - [New to this? Start here](#new-to-this-start-here)
 - [Before you start: checklist](#before-you-start)
@@ -27,83 +27,15 @@ the setup guide and a way to keep your devices and rules in one file.
 
 ## New to this? Start here
 
-You don't need to know how the internet works to use this. Five minutes here will
-make the rest easier, though.
+**[What is DNS? A simple guide for your home](https://productionnotes.dev/home-dns-setup/what-is-dns/)**
+explains how this works without jargon, in about five minutes.
 
-### The internet works like phone calls
+In short, DNS is the internet's contacts list. You tap a name, such as `youtube.com`, and
+DNS gives your device the number it needs to connect. This project runs that list at
+home, so **you decide who gets which numbers**, and when.
 
-To call Grandma, you tap "Grandma" in your contacts. Your phone can't dial a name,
-so it looks up her number and calls that.
-
-The internet works the same way. Every website has a number, called an **IP
-address**, such as `203.0.113.7`. People remember names like `youtube.com`, and
-computers need the number. **DNS** is the contacts list that turns one into the other.
-
-So when a child opens YouTube on a tablet:
-
-1. The tablet asks DNS, "What's the number for `youtube.com`?"
-2. DNS answers with the number.
-3. The tablet connects to that number, and the video plays.
-
-This happens in a fraction of a second, for every app and website. TVs, cameras and
-smart plugs do it too, often when nobody is using them.
-
-### What this project does
-
-Normally your internet provider runs that contacts list and answers everyone. Here,
-you keep your own at home, on a small computer, and **you decide who gets which
-numbers**:
-
-| Who asks | For the number of | Answer |
-| --- | --- | --- |
-| Tablet at 4 pm | `youtube.com` | Here you go |
-| Tablet at 10 pm (bedtime) | `youtube.com` | No such number |
-| Camera | its maker | Here you go |
-| Camera | a stranger | No such number |
-
-No number, no connection. It also writes down who asked for what, which gives you
-the history.
-
-The same comparison shows the limits:
-
-- **It sees who was called, not what was said.** You can see that a tablet looked up
-  `youtube.com`, but not which video it played.
-- **Someone who already has the number can still call.** An app can sometimes connect
-  without asking.
-- **Someone can use a different contacts list.** Mobile data and VPN apps do that, so
-  your rules don't apply to them.
-
-### Words you will see
-
-| Word | What it means |
-| --- | --- |
-| **Router** | The box that gives your home Wi-Fi. Often called the modem. |
-| **IP address** | A device's or website's number. A device's number at home can change. |
-| **MAC address** | A device's ID on your Wi-Fi, such as `aa:bb:cc:dd:ee:ff`. It is how rules find the right device. |
-| **Domain** | A website's name, such as `youtube.com`. |
-| **DNS** | The contacts list that turns names into numbers. |
-| **DHCP** | How the router gives each device its number, and tells it which contacts list to use. |
-| **Ferrite** | The program in this project that runs your own contacts list. |
-| **Docker** | A way to run a program without installing all its parts yourself. |
-
-### Learn more
-
-- **Comic:** [How DNS works](https://howdns.works/) by DNSimple. The friendliest place
-  to start.
-- **Videos:** [What is the Internet?](https://www.youtube.com/watch?v=Dxcc6ycZ73M) and
-  [IP Addresses & DNS](https://www.youtube.com/watch?v=5o8CwafCxnU) from Code.org. Good
-  to watch with kids.
-- **Article:** [How does the Internet work?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work)
-  by Mozilla.
-- **More detail:** [What is DNS?](https://www.cloudflare.com/learning/dns/what-is-dns/)
-  by Cloudflare.
-- **For parents:** [Parental control guides](https://www.internetmatters.org/parental-controls/)
-  by Internet Matters, for the settings on phones, consoles and apps. They work well
-  alongside this.
-
-**Not comfortable with the setup itself?** Installing takes some typing of commands.
-Ask a technical friend to do steps 1 to 3. After that, you can manage the rules
-in a web page.
+Not comfortable with the setup itself? Installing takes some typing of commands. Ask a
+technical friend to do steps 1 to 3. After that, you can manage the rules in a web page.
 
 ## Before you start
 
@@ -292,7 +224,7 @@ allowed** on and no schedule, move it to the top, and add the device. The
 Instead of clicking through Ferrite, you can keep devices and rules in one file,
 `home.toml`, and track its changes in git.
 
-1. Create the file with the **[config page](https://sks.github.io/home-dns-setup/)**, or
+1. Create the file with the **[config page](https://productionnotes.dev/home-dns-setup/)**, or
    copy [home.example.toml](home.example.toml) and edit it. The page runs in your
    browser and sends nothing anywhere. It can also open a file you already have.
 2. Put it next to [apply.py](apply.py), on the box or any computer at home with

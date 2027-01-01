@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark">
+<title>What is DNS? A simple guide for parents and home Wi-Fi</title>
+<meta name="description" content="DNS explained without jargon: how the internet finds websites, and how you can use it to set bedtimes, block apps and protect smart devices at home.">
+<link rel="canonical" href="https://productionnotes.dev/home-dns-setup/what-is-dns/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What is DNS? A simple guide for parents and home Wi-Fi">
+<meta property="og:description" content="How the internet finds websites, explained with your phone's contacts list, and how to use it to manage your home Wi-Fi.">
+<meta property="og:url" content="https://productionnotes.dev/home-dns-setup/what-is-dns/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What is DNS? A simple guide for parents and home Wi-Fi",
+  "description": "How the internet finds websites, explained with your phone's contacts list, and how to use it to manage your home Wi-Fi.",
+  "datePublished": "2027-01-01",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://productionnotes.dev/home-dns-setup/what-is-dns/"
+}
+</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<article class="guide">
+<h1>What is DNS? A simple guide for your home</h1>
+<p class="lead">DNS is the internet's contacts list. It turns a name you know, such as
+<code>youtube.com</code>, into the number a computer needs. If you run that list at home,
+you can decide what each device on your Wi-Fi can reach, and when.</p>
+
+<h2>The internet works like phone calls</h2>
+<p>To call Grandma, you tap "Grandma" in your contacts. Your phone can't dial a name, so it
+looks up her number and calls that.</p>
+<p>The internet works the same way. Every website has a number, called an <strong>IP
+address</strong>, such as <code>203.0.113.7</code>. People remember names, and computers need
+the number. <strong>DNS</strong>, short for Domain Name System, turns one into the other.</p>
+<p>So when a child opens YouTube on a tablet:</p>
+<ol>
+<li>The tablet asks DNS, "What's the number for <code>youtube.com</code>?"</li>
+<li>DNS answers with the number.</li>
+<li>The tablet connects to that number, and the video plays.</li>
+</ol>
+<p>This happens in a fraction of a second, for every app and website. TVs, cameras and smart
+plugs do it too, often when nobody is using them.</p>
+
+<h2>How DNS can help with parental controls</h2>
+<p>Normally your internet provider runs the contacts list and answers everyone. You can keep
+your own at home instead, on a small computer, and <strong>decide who gets which
+numbers</strong>:</p>
+<div class="table"><table>
+<thead><tr><th>Who asks</th><th>For the number of</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>Tablet at 4 pm</td><td>youtube.com</td><td>Here you go</td></tr>
+<tr><td>Tablet at 10 pm (bedtime)</td><td>youtube.com</td><td>No such number</td></tr>
+<tr><td>Camera</td><td>its maker</td><td>Here you go</td></tr>
+<tr><td>Camera</td><td>a stranger</td><td>No such number</td></tr>
+</tbody></table></div>
+<p>No number, no connection. It can also write down who asked for what, so you can look up
+which device tried to reach which site.</p>
+
+<h2>What DNS blocking can't do</h2>
+<p>The same comparison shows the limits:</p>
+<ul>
+<li><strong>It sees who was called, not what was said.</strong> You can see that a tablet
+looked up <code>youtube.com</code>, but not which video it played.</li>
+<li><strong>Someone who already has the number can still call.</strong> An app can sometimes
+connect without asking.</li>
+<li><strong>Someone can use a different contacts list.</strong> Mobile data and VPN apps do
+that, so your rules don't apply to them.</li>
+</ul>
+<p>It works best alongside the settings on phones, consoles and apps, and a conversation with
+your kids.</p>
+
+<h2>Words you will see</h2>
+<dl>
+<dt>Router</dt><dd>The box that gives your home Wi-Fi. Often called the modem.</dd>
+<dt>IP address</dt><dd>A device's or website's number. A device's number at home can change.</dd>
+<dt>MAC address</dt><dd>A device's ID on your Wi-Fi, such as <code>aa:bb:cc:dd:ee:ff</code>. It is how rules find the right device.</dd>
+<dt>Domain</dt><dd>A website's name, such as <code>youtube.com</code>.</dd>
+<dt>DNS</dt><dd>The contacts list that turns names into numbers.</dd>
+<dt>DHCP</dt><dd>How the router gives each device its number, and tells it which contacts list to use.</dd>
+<dt>Ferrite</dt><dd>The free program our guide uses to run your own contacts list.</dd>
+<dt>Docker</dt><dd>A way to run a program without installing all its parts yourself.</dd>
+</dl>
+
+<h2>Set it up at home</h2>
+<p>You need a small computer that stays on, such as a Raspberry Pi or an old laptop, and about
+an afternoon. Installing takes some typing of commands, so you may want a technical friend for
+that part. After that, you manage the rules in a web page.</p>
+<ol>
+<li><a href="https://github.com/sks/home-dns-setup#before-you-start">Go through the checklist</a></li>
+<li><a href="https://github.com/sks/home-dns-setup#1-install">Follow the setup guide</a></li>
+<li><a href="../">Choose your devices and rules</a></li>
+</ol>
+
+<h2>Learn more</h2>
+<ul>
+<li><a href="https://howdns.works/">How DNS works</a>, a comic by DNSimple. The friendliest place to start.</li>
+<li><a href="https://www.youtube.com/watch?v=Dxcc6ycZ73M">What is the Internet?</a> and
+<a href="https://www.youtube.com/watch?v=5o8CwafCxnU">IP Addresses &amp; DNS</a>, short videos from Code.org.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work">How does the Internet work?</a> by Mozilla.</li>
+<li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/">What is DNS?</a> by Cloudflare, with more detail.</li>
+<li><a href="https://www.internetmatters.org/parental-controls/">Parental control guides</a> by Internet Matters, for phones, consoles and apps.</li>
+</ul>
+</article>
+</body>
+</html>
