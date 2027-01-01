@@ -112,8 +112,8 @@ print this page or copy the list into your notes.
 **Get the equipment**
 
 - [ ] A small computer that can stay **on all the time**: a Raspberry Pi 3 or newer,
-      or a mini PC. A Mac or Windows PC won't work, because Docker on those hides
-      which device is asking.
+      or a mini PC. A computer running macOS or Windows won't work, because Docker
+      on those hides which device is asking.
 - [ ] **64-bit Linux** installed on it, such as Raspberry Pi OS (64-bit), Debian or
       Ubuntu.
 - [ ] A network cable to connect it to your router, if possible.
@@ -140,8 +140,11 @@ print this page or copy the list into your notes.
 **Decide the rules**
 
 - [ ] Bedtime and homework hours, and which apps to block.
-- [ ] Which devices should never be blocked, such as a work laptop, a medical device or
-      an alarm system. Leave those out of your rules.
+- [ ] Which devices must never be interrupted, such as a medical device, an alarm system
+      or a work laptop. Ferrite blocks ads and malware for every device that uses it,
+      even ones without rules. So in each of these devices' own network settings, set
+      DNS to `1.1.1.1` instead of the box, if it lets you. If it doesn't, test it well
+      after the switch.
 
 **Get ready for the day**
 
