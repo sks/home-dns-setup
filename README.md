@@ -53,12 +53,12 @@ Normally your internet provider runs that contacts list and answers everyone. He
 you keep your own at home, on a small computer, and **you decide who gets which
 numbers**:
 
-```
-Tablet at 4 pm:   "Number for youtube.com?"   →  "Here you go."
-Tablet at 10 pm:  "Number for youtube.com?"   →  "No such number."   (bedtime)
-Camera:           "Number for its maker?"     →  "Here you go."
-Camera:           "Number for a stranger?"    →  "No such number."
-```
+| Who asks | For the number of | Answer |
+| --- | --- | --- |
+| Tablet at 4 pm | `youtube.com` | Here you go |
+| Tablet at 10 pm (bedtime) | `youtube.com` | No such number |
+| Camera | its maker | Here you go |
+| Camera | a stranger | No such number |
 
 No number, no connection. It also writes down who asked for what, which gives you
 the history.
