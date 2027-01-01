@@ -7,14 +7,15 @@ tablets, keep homework hours quiet, lock down cameras, and see which device look
 **[Build your rules](https://productionnotes.dev/home-dns-setup/config/)**
 
 It runs [Ferrite](https://github.com/koroblabs/ferrite-server) (open source, MIT) from its
-ready-made Docker image, on a Raspberry Pi, a mini PC or an old laptop.
+ready-made Docker image, on a Raspberry Pi, a mini PC or an old laptop. On a Mac mini it runs
+without Docker.
 
 ## Start here
 
 | | |
 | --- | --- |
 | New to this | [What is DNS?](https://productionnotes.dev/home-dns-setup/what-is-dns/) · [What it can't do](https://productionnotes.dev/home-dns-setup/limits/) |
-| Set up | [Checklist](https://productionnotes.dev/home-dns-setup/checklist/) · [Old laptop](https://productionnotes.dev/home-dns-setup/old-laptop/) · [Install](https://productionnotes.dev/home-dns-setup/install/) · [Switch your home over](https://productionnotes.dev/home-dns-setup/switch/) |
+| Set up | [Checklist](https://productionnotes.dev/home-dns-setup/checklist/) · [Old laptop](https://productionnotes.dev/home-dns-setup/old-laptop/) · [Mac mini](https://productionnotes.dev/home-dns-setup/mac-mini/) · [Install](https://productionnotes.dev/home-dns-setup/install/) · [Switch your home over](https://productionnotes.dev/home-dns-setup/switch/) |
 | Use | [Rules](https://productionnotes.dev/home-dns-setup/rules/) · [Rules in a file](https://productionnotes.dev/home-dns-setup/config-file/) · [Smart devices](https://productionnotes.dev/home-dns-setup/smart-devices/) · [History](https://productionnotes.dev/home-dns-setup/history/) · [Easy names](https://productionnotes.dev/home-dns-setup/easy-names/) · [AI assistant](https://productionnotes.dev/home-dns-setup/ai-assistant/) |
 | Help | [Update and back up](https://productionnotes.dev/home-dns-setup/upkeep/) · [Fix problems](https://productionnotes.dev/home-dns-setup/fix-problems/) |
 
@@ -32,6 +33,7 @@ your router's DNS at the box.
 ## Files
 
 - [docker-compose.yml](docker-compose.yml): runs Ferrite.
+- [mac/setup.sh](mac/setup.sh): installs Ferrite on a Mac.
 - [home.example.toml](home.example.toml): example devices and rules. Keep your real `home.toml`
   in a private repo.
 - [apply.py](apply.py): applies `home.toml` to Ferrite.

@@ -7,6 +7,7 @@
   pages:
     - {url: /checklist/, title: Before you start}
     - {url: /old-laptop/, title: Reuse an old laptop}
+    - {url: /mac-mini/, title: Use a Mac mini}
     - {url: /install/, title: Install and test}
     - {url: /switch/, title: Switch your home over}
 - group: Use

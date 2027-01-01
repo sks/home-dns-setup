@@ -4,6 +4,9 @@ seo_title: "Install Ferrite on a Raspberry Pi or old laptop"
 description: "Install Ferrite on a Raspberry Pi, mini PC or old laptop with Docker, then test it with one phone before changing your router."
 ---
 
+Using a Mac? Follow [Use a Mac mini]({{ '/mac-mini/' | relative_url }}) instead, then come back to
+[test with one phone](#test-with-one-phone).
+
 Do this on the small computer, called "the box". Your Wi-Fi keeps working as before until
 you [switch your home over]({{ '/switch/' | relative_url }}).
 

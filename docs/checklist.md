@@ -10,9 +10,9 @@ browser only.
 ## Get the equipment
 
 - [ ] A small computer that can stay **on all the time**: a Raspberry Pi 3 or newer,
-      a mini PC, or an [old laptop]({{ '/old-laptop/' | relative_url }}). A computer running macOS or Windows won't work, because Docker
-      on those hides which device is asking.
-- [ ] **64-bit Linux** installed on it, such as Raspberry Pi OS (64-bit), Debian or
+      a mini PC, a [Mac mini]({{ '/mac-mini/' | relative_url }}) or an
+      [old laptop]({{ '/old-laptop/' | relative_url }}). A computer running Windows won't work.
+- [ ] Unless it is a Mac, **64-bit Linux** installed on it, such as Raspberry Pi OS (64-bit), Debian or
       Ubuntu.
 - [ ] A network cable to connect it to your router, if possible.
 
